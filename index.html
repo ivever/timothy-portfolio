@@ -74,12 +74,21 @@ img,svg{display:block;max-width:100%}
 .map.go .node{animation:pop .5s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:var(--d)}
 @keyframes pop{to{opacity:1;transform:scale(1)}}
 .map a{cursor:pointer}
-.map a text{font-family:var(--body);font-size:15px;font-weight:500;fill:var(--navy)}
+.map a text{font-family:var(--body);font-size:15px;font-weight:600;fill:var(--navy)}
+.map a rect.chip{fill:var(--white);stroke:#C7D0E2;stroke-width:1.2;transition:fill .2s,stroke .2s}
+.map a:hover rect.chip,.map a:focus-visible rect.chip{fill:var(--navy);stroke:var(--navy)}
+.map a:hover text,.map a:focus-visible text{fill:var(--white)}
+.map a:focus{outline:none}
+.map .pulse{fill:none;stroke:var(--cobalt);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite;animation-delay:var(--pd)}
+@keyframes pulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+.map-hint{display:flex;align-items:center;gap:10px;justify-content:center;font-size:15px;font-weight:500;color:var(--navy);margin-bottom:6px}
+.map-hint svg{width:20px;height:20px;flex:none}
+.map-hint span{background:var(--white);border:1px solid #C7D0E2;border-radius:999px;padding:6px 14px 6px 10px;display:inline-flex;gap:8px;align-items:center;box-shadow:0 6px 18px -10px rgba(22,36,71,.4)}
 .map a:hover circle.ring,.map a:focus circle.ring{stroke:var(--cobalt);stroke-width:2.5}
-.map a:hover text{fill:var(--cobalt)}
 .map .core text{font-family:var(--display);font-size:15px;font-weight:650;fill:var(--porcelain)}
 .map-caption{font-size:13px;color:var(--slate);text-align:right;margin-top:-6px}
 @media (prefers-reduced-motion:reduce){
+  .map .pulse{display:none}
   .map .link{stroke-dashoffset:0!important;animation:none!important}
   .map .node{opacity:1!important;transform:none!important;animation:none!important}
   html{scroll-behavior:auto}
@@ -147,6 +156,12 @@ section.block{padding:120px 0}
 .tl-notes .n{font-size:10px;padding:4px 10px;border-radius:99px;background:#EEF2FF;color:#2A3FB8}
 .tl-notes .teams{background:#F0EEFF;color:#4B3FB8}
 .tl-notes .bell{background:#E8F7F0;color:#13784F}
+.note{display:flex;gap:12px;align-items:flex-start;margin-top:22px;padding:14px 16px;border-radius:14px;font-size:14.5px;line-height:1.5;color:var(--navy-2);background:#FBF6EC;border:1px solid #EADBB9}
+.note svg{width:18px;height:18px;flex:none;margin-top:2px}
+.note.view{background:#EEF2FF;border-color:#CBD5FF}
+.note b{font-weight:600;color:var(--navy)}
+.visit.btn-link{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:var(--cobalt);color:#fff;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px}
+.visit.btn-link:hover{background:var(--navy)}
 /* Stage + mockups */
 .stage{position:relative;border-radius:28px;padding:44px;min-height:520px;display:grid;place-items:center;overflow:hidden}
 .stage.navy{background:radial-gradient(120% 90% at 20% 10%,#2A3F72 0%,var(--navy) 60%)}
@@ -315,6 +330,7 @@ table.t td{padding:9px 6px;border-bottom:1px solid var(--porcelain)}
     </div>
 
     <div>
+      <p class="map-hint"><span><svg viewBox="0 0 24 24" fill="none" stroke="#2F55F4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 11a1.5 1.5 0 0 1 3 0v3.5a6 6 0 0 1-6 6h-1.2a5 5 0 0 1-4-2L4.3 15a1.6 1.6 0 0 1 2.4-2.1L9 15"/></svg>Tap a project to jump to its case study</span></p>
       <div class="map" id="map">
         <svg viewBox="-90 -10 700 540" role="img" aria-labelledby="mapTitle">
           <title id="mapTitle">A map of Timothy's projects, connected to his design practice</title>
@@ -330,7 +346,7 @@ table.t td{padding:9px 6px;border-bottom:1px solid var(--porcelain)}
           <g id="nodes"></g>
         </svg>
       </div>
-      <p class="map-caption">Every project here connects back to one practice. Select a node to jump to it.</p>
+      <p class="map-caption">Every project connects back to one practice: observe, design, build.</p>
     </div>
   </div>
 </section>
@@ -387,6 +403,7 @@ table.t td{padding:9px 6px;border-bottom:1px solid var(--porcelain)}
           <li>Designed alongside a teammate's database model, with the build planned in Lovable.</li>
         </ul>
         <div class="tags"><span>Information architecture</span><span>Prototyping</span><span>Data design</span><span>Lovable</span></div>
+        <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="#9A6B1F" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span><b>Internal company tool.</b> Screenshots of the real system and prototype links can't be shared, so the screen shown is an illustrative recreation with sample data.</span></p>
       </div>
     </article>
 
@@ -434,7 +451,9 @@ table.t td{padding:9px 6px;border-bottom:1px solid var(--porcelain)}
           <li>Default and custom reminders before the deadline, plus a dashboard of active, overdue and completed work.</li>
         </ul>
         <div class="tags"><span>Workflow automation</span><span>Internal tools</span><span>Microsoft 365</span><span>Lovable</span><span>Supabase</span></div>
-        <a class="visit" href="https://lovable.dev/preview/TDSl0l8fMQu56EHDYttaqEgqE1jZDA0K" target="_blank" rel="noopener">View the prototype</a>
+
+        <p class="note view"><svg viewBox="0 0 24 24" fill="none" stroke="#2F55F4" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><span><b>This is just a snapshot of the demo.</b> Open the prototype to explore the whole project.</span></p>
+        <a class="visit btn-link" href="https://lovable.dev/preview/TDSl0l8fMQu56EHDYttaqEgqE1jZDA0K" target="_blank" rel="noopener">Open the full prototype</a>
       </div>
     </article>
 
@@ -476,6 +495,7 @@ table.t td{padding:9px 6px;border-bottom:1px solid var(--porcelain)}
           <li>Ongoing improvements like article feedback and in-form help, added without breaking the established layout.</li>
         </ul>
         <div class="tags"><span>Figma</span><span>User research</span><span>Self-serve support</span><span>Built with engineers</span><span>Accessibility</span></div>
+        <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="#9A6B1F" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span><b>Internal company tool.</b> Screenshots of the real system and prototype links can't be shared, so the screen shown is an illustrative recreation with sample data.</span></p>
       </div>
     </article>
 
@@ -507,7 +527,9 @@ table.t td{padding:9px 6px;border-bottom:1px solid var(--porcelain)}
           <li>Built end to end with Lovable, GitHub and AI-assisted development.</li>
         </ul>
         <div class="tags"><span>Product strategy</span><span>Brand</span><span>Lovable</span><span>Stripe</span><span>Launch</span></div>
-        <a class="visit" href="https://celpiplevelup.com" target="_blank" rel="noopener">Visit celpiplevelup.com</a>
+
+        <p class="note view"><svg viewBox="0 0 24 24" fill="none" stroke="#2F55F4" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><span><b>This is just a snapshot of the demo.</b> Open the live site to explore the whole project.</span></p>
+        <a class="visit btn-link" href="https://celpiplevelup.com" target="_blank" rel="noopener">Open celpiplevelup.com</a>
       </div>
     </article>
 
@@ -545,6 +567,7 @@ table.t td{padding:9px 6px;border-bottom:1px solid var(--porcelain)}
           <li>Prototype built around a demo residence, then presented in a stakeholder deck and public product paper.</li>
         </ul>
         <div class="tags"><span>Product discovery</span><span>Prototyping</span><span>Care settings</span><span>Storytelling</span></div>
+        <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="#9A6B1F" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span><b>Internal company tool.</b> Screenshots of the real system and prototype links can't be shared, so the screen shown is an illustrative recreation with sample data.</span></p>
       </div>
     </article>
 
@@ -573,7 +596,9 @@ table.t td{padding:9px 6px;border-bottom:1px solid var(--porcelain)}
           <li>QR check-in at the door and Stripe payments, set up from the same admin.</li>
         </ul>
         <div class="tags"><span>Product design</span><span>Two-sided marketplace</span><span>Admin dashboard</span><span>Payments</span></div>
-        <a class="visit" href="https://nytmate.com" target="_blank" rel="noopener">Visit nytmate.com</a>
+
+        <p class="note view"><svg viewBox="0 0 24 24" fill="none" stroke="#2F55F4" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><span><b>This is just a snapshot of the demo.</b> Open the live site to explore the whole project.</span></p>
+        <a class="visit btn-link" href="https://nytmate.com" target="_blank" rel="noopener">Open nytmate.com</a>
       </div>
     </article>
 
@@ -679,9 +704,11 @@ table.t td{padding:9px 6px;border-bottom:1px solid var(--porcelain)}
       var a=document.createElementNS(NS,'a'); a.setAttribute('href','#'+n.id); a.setAttribute('class','node'); a.style.setProperty('--d',(parseFloat(d)+.5)+'s');
       a.setAttribute('aria-label','Jump to '+n.label);
       var right=p[0]>=cx+5, left=p[0]<=cx-5;
-      var tx=right?p[0]+18:left?p[0]-18:p[0], ty=p[1]<cy-150?p[1]-20:p[1]>cy+150?p[1]+30:p[1]+4, anc=right?'start':left?'end':'middle';
-      a.innerHTML='<circle class="ring" cx="'+p[0]+'" cy="'+p[1]+'" r="11" fill="#F4F6FA" stroke="#162447" stroke-width="1.5"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.5" fill="'+(n.hot?'#2F55F4':'#C9A66B')+'"/><text x="'+tx+'" y="'+ty+'" text-anchor="'+anc+'">'+n.label+'</text>';
+      var tx=right?p[0]+26:left?p[0]-26:p[0], ty=p[1]<cy-150?p[1]-28:p[1]>cy+150?p[1]+38:p[1]+5, anc=right?'start':left?'end':'middle';
+      a.innerHTML='<circle class="pulse" style="--pd:'+(i*0.35)+'s" cx="'+p[0]+'" cy="'+p[1]+'" r="11"/><circle class="ring" cx="'+p[0]+'" cy="'+p[1]+'" r="11" fill="#F4F6FA" stroke="#162447" stroke-width="1.5"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.5" fill="'+(n.hot?'#2F55F4':'#C9A66B')+'"/><rect class="chip" rx="15"/><text x="'+tx+'" y="'+ty+'" text-anchor="'+anc+'">'+n.label+' \u2193</text>';
       N.appendChild(a);
+      var t=a.querySelector('text'), bb=t.getBBox(), r=a.querySelector('rect.chip');
+      r.setAttribute('x',bb.x-12); r.setAttribute('y',bb.y-7); r.setAttribute('width',bb.width+24); r.setAttribute('height',bb.height+14);
     }
   });
   requestAnimationFrame(function(){document.getElementById('map').classList.add('go');});
